@@ -27,56 +27,39 @@ a{color:inherit;text-decoration:none}
 a:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
 
-/* the logo beside the first games of the ranking */
-.band{background:var(--band);padding-block:14px}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;height:clamp(220px,min(43vh,31vw),420px)}
-.row:focus-visible{outline-color:#fff}
-.s{position:relative;aspect-ratio:1;height:100%;min-height:0;border-radius:24px;background:#fff}
+.band{background:var(--band);color:#fff;padding-block:clamp(14px,3vh,30px)}
+.band .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,40px)}
+.s{position:relative;width:clamp(104px,26vw,310px);aspect-ratio:1;border-radius:clamp(20px,2.4vw,30px);background:#fff}
 .s img{position:absolute;inset:0;margin:auto;height:84%;width:auto}
-.games{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:12px;min-height:0}
-.games img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:16px;background:#1b4a69}
+h1{margin:0;font:400 clamp(48px,16.5vw,212px)/.94 var(--big)}
+.band p{margin:clamp(4px,1vw,14px) 0 0;font-size:clamp(16px,1.9vw,24px);line-height:1.35}
 
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 28px;padding-block:clamp(16px,2.6vh,30px) clamp(14px,2.2vh,24px)}
-h1{margin:0;font:400 clamp(60px,8.6vw,112px)/.95 var(--big)}
-header p{margin:0;font-size:clamp(17px,1.6vw,20px)}
-
-nav{display:grid;gap:12px;padding-bottom:28px}
+nav{display:grid;gap:12px;padding-block:clamp(14px,3vh,28px) 28px}
 .main,.more{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.more{grid-template-columns:repeat(5,minmax(0,1fr))}
 nav a{position:relative;overflow:hidden;display:grid;align-content:end;border-radius:20px;background:var(--c);color:var(--t,#fff);line-height:1.3}
 nav b{font:400 21px/1.1 var(--big);display:block}nav a>span{position:relative;overflow-wrap:anywhere}
-.main a{min-height:clamp(140px,19vh,210px);padding:18px 20px}.main b{font-size:32px;margin-bottom:2px}
+.main a{min-height:clamp(140px,25vh,250px);padding:18px 20px}.main b{font-size:32px;margin-bottom:2px}
 .main svg{position:absolute;right:-14px;top:-18px;width:150px;height:150px;fill:#fff;opacity:.26;transform:rotate(-8deg)}
-.more a{grid-template-columns:auto minmax(0,1fr);gap:12px;align-content:center;align-items:center;min-height:clamp(80px,11vh,112px);padding:12px 14px;font-size:15px}
+.more a{grid-template-columns:auto minmax(0,1fr);gap:12px;align-content:center;align-items:center;min-height:clamp(80px,13vh,124px);padding:12px 14px;font-size:15px}
 .more svg{width:28px;height:28px;fill:currentColor}
 .tiers{position:absolute;right:16px;top:16px;display:flex;gap:4px}.tiers i{width:29px;height:33px;border-radius:9px;display:grid;place-items:center;font:400 20px/1 var(--big);color:#06283d;box-shadow:0 0 0 3px #06283d}
-@media(prefers-reduced-motion:no-preference){nav a,.s img{transition:transform .16s}nav a:hover{transform:translateY(-4px)}.row:hover .s img{transform:rotate(-5deg) scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){nav a{transition:transform .16s}nav a:hover{transform:translateY(-4px)}}
 
 @media(max-width:1100px){.more a{gap:10px;padding:12px;font-size:14px}}
-@media(max-width:900px){.more a{font-size:15px}.row{gap:10px}.games{gap:10px}.main{grid-template-columns:repeat(2,minmax(0,1fr))}.main a:last-child{grid-column:1/-1;min-height:112px}.more{grid-template-columns:repeat(6,minmax(0,1fr))}.more a{grid-column:span 2}.more a:nth-child(n+4){grid-column:span 3}}
+@media(max-width:900px){.more a{font-size:15px}.main{grid-template-columns:repeat(2,minmax(0,1fr))}.main a:last-child{grid-column:1/-1;min-height:112px}.more{grid-template-columns:repeat(6,minmax(0,1fr))}.more a{grid-column:span 2}.more a:nth-child(n+4){grid-column:span 3}}
 @media(max-width:600px){
-.wrap{padding-inline:14px}.band{padding-block:10px}
-.row{height:auto;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px}.s{height:auto;width:100%;aspect-ratio:auto;border-radius:18px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.games img{border-radius:12px}.games img:nth-child(n+5){display:none}
-h1{font-size:62px;margin-bottom:8px}header p{font-size:16px}nav,.main,.more{gap:10px}
+.wrap{padding-inline:14px}nav,.main,.more{gap:10px}
 .main{grid-template-columns:minmax(0,1fr)}.main a{min-height:92px;padding:14px 16px}.main a:last-child{min-height:116px}.main b{font-size:27px}.main svg{width:112px;height:112px;top:-10px;right:-6px}.tiers{top:12px;right:12px}.tiers i{width:25px;height:28px;font-size:17px;border-radius:8px}
 .more{grid-template-columns:repeat(2,minmax(0,1fr))}.more a,.more a:nth-child(n+4){grid-column:auto;min-height:72px;padding:10px 12px;gap:10px}.more a:first-child{grid-column:1/-1}.more b{font-size:19px}.more svg{width:25px;height:25px}
 }
 </style>
 </head>
 <body>
-<div class="band"><div class="wrap"><a class="row" href="https://solesky.github.io/game-ranking/" aria-label="My top games. See every game I've played, ranked">
+<header class="band"><div class="wrap">
 <span class="s"><img src="logo.png" alt="" width="795" height="1200"></span>
-<span class="games" id="games" data-own="rayman-legends the-legend-of-zelda-ocarina-of-time">
-<img src="pics/minecraft.webp" alt="" title="Minecraft" width="480" height="408">
-<img src="pics/fortnite.webp" alt="" title="Fortnite" width="480" height="408">
-<img src="pics/geometry-dash.webp" alt="" title="Geometry Dash" width="480" height="408">
-<img src="pics/plants-vs-zombies-garden-warfare-2.webp" alt="" title="Plants vs. Zombies: Garden Warfare 2" width="480" height="408">
-<img src="pics/the-binding-of-isaac-rebirth.webp" alt="" title="The Binding of Isaac: Rebirth" width="480" height="408">
-<img src="pics/grand-theft-auto-v.webp" alt="" title="Grand Theft Auto V" width="480" height="408">
-<img src="pics/chess.webp" alt="" title="Chess" width="480" height="408">
-<img src="pics/rayman-origins.webp" alt="" title="Rayman Origins" width="480" height="408">
-</span></a></div></div>
-<div class="wrap">
-<header><h1>Solesky</h1><p>Streams, videos and every game I've played.</p></header>
+<div><h1>Solesky</h1><p>Streams, videos and every game I've played.</p></div>
+</div></header>
+<main class="wrap">
 <nav aria-label="My links">
 <div class="main">
 <a style="--c:#e1002d" href="https://www.youtube.com/@Solesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b>YouTube</b><span>Gaming channel, @Solesky</span></a>
@@ -91,19 +74,6 @@ h1{font-size:62px;margin-bottom:8px}header p{font-size:16px}nav,.main,.more{gap:
 <a style="--c:#3a424b" href="https://github.com/Solesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span><b>GitHub</b>My projects</span></a>
 </div>
 </nav>
-</div>
-<script>
-/* The games at the top are the first eight of the ranking, so they follow it when it changes. */
-addEventListener('load', async () => {
-  try {
-    const r = await fetch('/game-ranking/'); if (!r.ok) return;
-    const page = new DOMParser().parseFromString(await r.text(), 'text/html'), box = document.getElementById('games'), old = [...box.children], id = i => i.getAttribute('src').replace(/^.*\/|\.webp$/g, '');
-    const own = new Set([...old.map(id), ...box.dataset.own.split(' ')]);
-    const top = [...page.querySelectorAll('#b-full .top3 li, #b-full .rank > li:not(.pod)')].slice(0, 8).map(li => ({i: li.querySelector('img'), n: li.querySelector('.k > span > span').textContent}));
-    if (top.length < 8 || top.some(g => !g.i) || top.every((g, k) => id(g.i) === id(old[k]))) return;
-    top.forEach((g, k) => { const x = id(g.i); old[k].src = (own.has(x) ? 'pics/' : '/game-ranking/pics/') + x + '.webp'; old[k].title = g.n; });
-  } catch {}
-});
-</script>
+</main>
 </body>
 </html>
