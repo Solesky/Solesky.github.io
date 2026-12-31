@@ -35,10 +35,11 @@ h1{margin:0;font:400 clamp(48px,16.5vw,212px)/.94 var(--big)}
 .band p{margin:clamp(4px,1vw,14px) 0 0;font-size:clamp(16px,1.9vw,24px);line-height:1.35}
 
 nav{display:grid;gap:12px;padding-block:clamp(14px,3vh,28px) 28px}
-.main,.more{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.more{grid-template-columns:repeat(5,minmax(0,1fr))}
+.main,.more{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}.more{grid-template-columns:repeat(5,minmax(0,1fr))}
+.main a{grid-column:span 3}.main .rank{grid-column:span 2}
 nav a{position:relative;overflow:hidden;display:grid;align-content:end;border-radius:20px;background:var(--c);color:var(--t,#fff);line-height:1.3}
 nav b{font:400 21px/1.1 var(--big);display:block}nav a>span{position:relative;overflow-wrap:anywhere}
-.main a{min-height:clamp(140px,25vh,250px);padding:18px 20px}.main b{font-size:32px;margin-bottom:2px}.n{white-space:nowrap}.main .rank{padding-top:58px}
+.main a{min-height:clamp(112px,14.5vh,190px);padding:18px 20px}.main b{font-size:clamp(23px,3.2vw,32px);margin-bottom:2px}.n{white-space:nowrap}.main .rank{padding-top:58px}
 .main svg{position:absolute;right:-14px;top:-18px;width:150px;height:150px;fill:#fff;opacity:.26;transform:rotate(-8deg)}
 .more a{grid-template-columns:auto minmax(0,1fr);gap:12px;align-content:center;align-items:center;min-height:clamp(80px,13vh,124px);padding:12px 14px;font-size:15px}
 .more svg{width:28px;height:28px;fill:currentColor}
@@ -48,12 +49,13 @@ nav b{font:400 21px/1.1 var(--big);display:block}nav a>span{position:relative;ov
 .tiers{position:absolute;right:16px;top:16px;display:flex;gap:4px}.tiers i{width:29px;height:33px;border-radius:9px;display:grid;place-items:center;font:400 20px/1 var(--big);color:#06283d;box-shadow:0 0 0 3px #06283d}
 @media(prefers-reduced-motion:no-preference){nav a{transition:transform .16s}nav a:hover{transform:translateY(-4px)}}
 
-@media(max-width:1200px){.main{grid-template-columns:repeat(2,minmax(0,1fr))}.main a{min-height:clamp(124px,17vh,200px)}}
+@media(max-width:1200px){.main a{min-height:clamp(124px,17vh,200px)}}
 @media(max-width:1100px){.more a{gap:10px;padding:12px;font-size:14px}}
-@media(max-width:900px){.more a{font-size:15px}.more{grid-template-columns:repeat(6,minmax(0,1fr))}.more a{grid-column:span 2}.more a:nth-child(n+4){grid-column:span 3}}
+@media(max-width:900px){.more a{font-size:15px}.more{grid-template-columns:repeat(6,minmax(0,1fr))}.more a{grid-column:span 2}.more a:nth-child(n+4){grid-column:span 3}.main a{padding:16px}.tiers{top:12px;right:12px}.tiers i{width:25px;height:28px;font-size:17px;border-radius:8px}}
+@media(max-width:720px){.main .rank{grid-column:1/-1;min-height:112px}.main b{font-size:27px}}
 @media(max-width:600px){
 .wrap{padding-inline:14px}nav,.main,.more,.mail{gap:10px}.mail a{min-height:72px;padding:10px 12px;gap:10px;font-size:clamp(13px,3.9vw,15px)}.mail b{font-size:19px}.mail svg{width:25px;height:25px}.mail button{min-width:74px;padding:0 8px;font-size:18px}
-.main{grid-template-columns:minmax(0,1fr)}.main a{min-height:92px;padding:14px 16px}.main .rank{padding-top:46px}.main b{font-size:27px}.main svg{width:112px;height:112px;top:-10px;right:-6px}.tiers{top:12px;right:12px}.tiers i{width:25px;height:28px;font-size:17px;border-radius:8px}
+.main a{grid-column:1/-1;min-height:92px;padding:14px 16px}.main .rank{padding-top:46px}.main svg{width:112px;height:112px;top:-10px;right:-6px}
 .more{grid-template-columns:repeat(2,minmax(0,1fr))}.more a,.more a:nth-child(n+4){grid-column:auto;min-height:72px;padding:10px 12px;gap:10px}.more a:first-child{grid-column:1/-1}.more b{font-size:19px}.more svg{width:25px;height:25px}
 }
 </style>
@@ -70,6 +72,7 @@ nav b{font:400 21px/1.1 var(--big);display:block}nav a>span{position:relative;ov
 <a style="--c:#8038f5" href="https://www.twitch.tv/soleskyyt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg><b>Twitch</b><span>Streams, soleskyyt</span></a>
 <a class="rank" style="--c:#ffdc4d;--t:#06283d" href="https://solesky.github.io/game-ranking/"><span class="tiers" aria-hidden="true"><i style="background:#ff828b">S</i><i style="background:#ffb057">A</i><i style="background:#ffdc4d">B</i><i style="background:#9ce46c">C</i><i style="background:#62e2c8">D</i><i style="background:#a9bcff">E</i><i style="background:#d6c3f2">F</i></span><b>My game ranking</b><span>Every game I've played, <span class="n">best to worst</span></span></a>
 <a class="rank" style="--c:#ffb057;--t:#06283d" href="https://solesky.github.io/tv-ranking/"><span class="tiers" aria-hidden="true"><i style="background:#ff828b">S</i><i style="background:#ffb057">A</i><i style="background:#ffdc4d">B</i><i style="background:#9ce46c">C</i><i style="background:#62e2c8">D</i><i style="background:#a9bcff">E</i><i style="background:#d6c3f2">F</i></span><b>My TV ranking</b><span>Every show I've watched, <span class="n">best to worst</span></span></a>
+<a class="rank" style="--c:#62e2c8;--t:#06283d" href="https://solesky.github.io/movie-ranking/"><span class="tiers" aria-hidden="true"><i style="background:#ff828b">S</i><i style="background:#ffb057">A</i><i style="background:#ffdc4d">B</i><i style="background:#9ce46c">C</i><i style="background:#62e2c8">D</i><i style="background:#a9bcff">E</i><i style="background:#d6c3f2">F</i></span><b>My movie ranking</b><span>Every movie I've watched, <span class="n">best to worst</span></span></a>
 </div>
 <div class="more">
 <a style="--c:#9c0020" href="https://www.youtube.com/channel/UCwv2Lgw2ZXDY8hb64oNPd8Q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span><b>SoleVODS</b>Second channel</span></a>
